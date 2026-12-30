@@ -34,9 +34,9 @@ public final class LitematicaRuntimeBridge implements LitematicaBridge {
 
     @Override
     public Optional<String> activePlacementName() {
-        Object placement = selectedPlacement();
-        if (placement == null) return Optional.empty();
         try {
+            Object placement = selectedPlacement();
+            if (placement == null) return Optional.empty();
             Object name = invoke(placement, "getName");
             return name instanceof String value && !value.isBlank() ? Optional.of(value) : Optional.empty();
         } catch (ReflectiveOperationException | LinkageError ex) {
