@@ -37,6 +37,10 @@ java {
     targetCompatibility = JavaVersion.VERSION_21
 }
 
+test {
+    failOnNoDiscoveredTests = false
+}
+
 tasks.register('smokeTest', JavaExec) {
     group = 'verification'
     description = 'Runs dependency-free DonutBuilder planning/safety smoke tests.'
