@@ -17,7 +17,7 @@ public final class MinecraftInventoryView implements InventoryView {
         if (player == null || itemId == null) return OptionalInt.empty();
         Identifier id = Identifier.tryParse(itemId);
         if (id == null) return OptionalInt.empty();
-        Item wanted = BuiltInRegistries.ITEM.get(id);
+        Item wanted = BuiltInRegistries.ITEM.get(id).map(reference -> reference.value()).orElse(null);
         if (wanted == null) return OptionalInt.empty();
         for (int slot = 0; slot < 9; slot++) {
             ItemStack stack = player.getInventory().getItem(slot);
@@ -32,7 +32,7 @@ public final class MinecraftInventoryView implements InventoryView {
         if (player == null || itemId == null) return 0;
         Identifier id = Identifier.tryParse(itemId);
         if (id == null) return 0;
-        Item wanted = BuiltInRegistries.ITEM.get(id);
+        Item wanted = BuiltInRegistries.ITEM.get(id).map(reference -> reference.value()).orElse(null);
         if (wanted == null) return 0;
         int total = 0;
         for (int slot = 0; slot < 9; slot++) {
@@ -50,7 +50,7 @@ public final class MinecraftInventoryView implements InventoryView {
         if (findHotbarSlot(itemId).isPresent()) return true;
         Identifier id = Identifier.tryParse(itemId);
         if (id == null) return false;
-        Item wanted = BuiltInRegistries.ITEM.get(id);
+        Item wanted = BuiltInRegistries.ITEM.get(id).map(reference -> reference.value()).orElse(null);
         if (wanted == null) return false;
         int selected = mc.player.getInventory().getSelectedSlot();
         for (int inventoryIndex = 9; inventoryIndex < 36; inventoryIndex++) {
@@ -71,7 +71,7 @@ public final class MinecraftInventoryView implements InventoryView {
         if (player == null || itemId == null) return 0;
         Identifier id = Identifier.tryParse(itemId);
         if (id == null) return 0;
-        Item wanted = BuiltInRegistries.ITEM.get(id);
+        Item wanted = BuiltInRegistries.ITEM.get(id).map(reference -> reference.value()).orElse(null);
         if (wanted == null) return 0;
         int total = 0;
         for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {

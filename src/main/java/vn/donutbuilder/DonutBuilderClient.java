@@ -110,7 +110,7 @@ public final class DonutBuilderClient implements ClientModInitializer {
             y = Math.round((screenH - h) * DonutBuilderSettings.hudYPercent() / 100.0f);
         }
 
-        g.pose().pushPose();
+        g.pose().pushMatrix();
         g.pose().translate(x, y);
         g.pose().scale(scale, scale);
         g.fill(2, 3, baseW + 2, baseH + 3, 0x66000000);
@@ -132,6 +132,6 @@ public final class DonutBuilderClient implements ClientModInitializer {
         g.drawString(client.font, Component.literal("BUILD  " + BUILD_CONTROLLER.state()
                 + "  LEFT " + BUILD_CONTROLLER.remaining()), 8, 70, 0xFFFFC18A, false);
         g.drawString(client.font, Component.literal("DRAG: P > HUD EDITOR"), 8, 80, 0xFF8F8178, false);
-        g.pose().popPose();
+        g.pose().popMatrix();
     }
 }

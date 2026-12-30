@@ -2,6 +2,7 @@ package vn.donutbuilder;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
 /** Full-screen editor: drag the preview panel to any position and save normalized coordinates. */
@@ -43,7 +44,10 @@ public final class DonutBuilderHudEditorScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        double mouseX = event.x();
+        double mouseY = event.y();
+        int button = event.button();
         if (button == 0 && mouseX >= hudX && mouseX <= hudX + hudWidth()
                 && mouseY >= hudY && mouseY <= hudY + hudHeight()) {
             dragging = true;
@@ -51,28 +55,32 @@ public final class DonutBuilderHudEditorScreen extends Screen {
             dragOffsetY = (int) mouseY - hudY;
             return true;
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(event, doubleClick);
     }
 
     @Override
-    public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+    public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
+        double mouseX = event.x();
+        double mouseY = event.y();
+        int button = event.button();
         if (dragging && button == 0) {
             hudX = (int) mouseX - dragOffsetX;
             hudY = (int) mouseY - dragOffsetY;
             clampPosition();
             return true;
         }
-        return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+        return super.mouseDragged(event, dragX, dragY);
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+    public boolean mouseReleased(MouseButtonEvent event) {
+        int button = event.button();
         if (button == 0 && dragging) {
             dragging = false;
             DonutBuilderSettings.setHudPositionPixels(hudX, hudY, width, height, hudWidth(), hudHeight());
             return true;
         }
-        return super.mouseReleased(mouseX, mouseY, button);
+        return super.mouseReleased(event);
     }
 
     @Override
@@ -81,7 +89,7 @@ public final class DonutBuilderHudEditorScreen extends Screen {
         g.drawCenteredString(font, "HUD EDITOR  /  DRAG THE PANEL", width / 2, 12, 0xFFFFA347);
         g.drawCenteredString(font, "Release to save · ESC to return", width / 2, 25, 0xFFDDD0C7);
 
-        g.pose().pushPose();
+        g.pose().pushMatrix();
         g.pose().translate(hudX, hudY);
         float scale = DonutBuilderSettings.hudScale() / 100f;
         g.pose().scale(scale, scale);
@@ -98,7 +106,7 @@ public final class DonutBuilderHudEditorScreen extends Screen {
         g.drawString(font, "RANGE  " + DonutBuilderSettings.placementRange() + " blocks", 9, 56, 0xFFFFC18A, false);
         g.drawString(font, "RATE  " + DonutBuilderSettings.placementsPerSecond() + " blocks/s", 9, 70, 0xFFB8AAA0, false);
         g.drawString(font, "BUILD  " + DonutBuilderClient.BUILD_SESSION.status(), 9, 82, 0xFFFFC18A, false);
-        g.pose().popPose();
+        g.pose().popMatrix();
         super.render(g, mouseX, mouseY, delta);
     }
 
